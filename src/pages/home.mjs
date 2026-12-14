@@ -49,6 +49,14 @@ function hero(ctx) {
 </div></section>`;
 }
 
+// Botón para usar la demo de cada proyecto: dentro del sitio o en el producto publicado.
+const demo = (ctx, d, name) => {
+  const label = `${icon('hand')}${pick(ctx, d.label)}<span class="vh"> ${ctx.t('of', 'de')} ${name}</span>`;
+  return d.url
+    ? `<a class="btn btn-s" href="${d.url}" target="_blank" rel="noopener">${label}<span class="vh"> (${ctx.t('opens in a new tab', 'se abre en otra pestaña')})</span></a>`
+    : `<a class="btn btn-s" href="${ctx.root}${d.path}${d.path.endsWith('.html') ? `?lang=${ctx.lang}` : ''}">${label}</a>`;
+};
+
 function work(ctx) {
   const { t } = ctx;
   const feats = FEATURED.map((p, i) => {
@@ -62,7 +70,7 @@ function work(ctx) {
 <p class="ft-cl">${pick(ctx, p.claim)}</p>
 <p class="ft-tx">${pick(ctx, p.text)}</p>
 ${dl(p.facts.map(([k, v]) => [pick(ctx, k), pick(ctx, v)]).concat([[t('Stack', 'Tecnologías'), `<ul class="chips">${p.stack.map((s) => `<li>${s}</li>`).join('')}</ul>`]]), 'ft-fa')}
-<a class="tl tl-b" href="${url}">${t(`Read the ${name} case`, `Leer el caso ${name}`)}${icon('arrow')}</a>
+<p class="tl-b ft-ln">${demo(ctx, p.demo, name)}<a class="tl" href="${url}">${t(`Read the ${name} case`, `Leer el caso ${name}`)}${icon('arrow')}</a></p>
 </div></article></li>`;
   });
   const concepts = CONCEPTS.map((p) => {

@@ -9,6 +9,7 @@ const D = { en: 'Timeline', es: 'Duración' };
 export const FEATURED = [
   {
     slug: 'modo-ya',
+    demo: { path: 'casos/prototipos/modo-ya.html', label: { en: 'Try the interactive demo', es: 'Probar la demo navegable' } },
     stack: ['Flutter', 'Supabase', 'Mercado Pago'],
     name: { en: 'MODO YA', es: 'MODO YA' },
     type: { en: 'Digital marketplace, mobile and web', es: 'Marketplace digital, móvil y web' },
@@ -27,6 +28,7 @@ export const FEATURED = [
   },
   {
     slug: 'ucobot',
+    demo: { url: 'https://chatbot-sass-eight.vercel.app/register', label: { en: 'Try it free for 14 days', es: 'Probarlo gratis 14 días' } },
     stack: ['Figma', 'Next.js'],
     name: { en: 'UcoBot', es: 'UcoBot' },
     type: { en: 'B2B SaaS, CRM and automation', es: 'SaaS B2B, CRM y automatización' },
@@ -45,6 +47,7 @@ export const FEATURED = [
   },
   {
     slug: 'quality-portal',
+    demo: { path: 'demos/portal-calidad/', label: { en: 'Try the demo (in Spanish)', es: 'Probar la demo' } },
     stack: ['Figma', 'React', 'TypeScript', 'Supabase', 'Recharts'],
     name: { en: 'Quality Portal', es: 'Portal de Calidad' },
     type: { en: 'Quality management system for car dealerships', es: 'Sistema de gestión para concesionarios' },
@@ -63,6 +66,7 @@ export const FEATURED = [
   },
   {
     slug: 'padel-hub',
+    demo: { url: 'https://stitchpadelhubmendoza.vercel.app/', label: { en: 'Try the demo, no account needed', es: 'Probar la demo, sin cuenta' } },
     stack: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
     name: { en: 'Padel Hub', es: 'Padel Hub' },
     type: { en: 'Booking platform, sports', es: 'Plataforma de reservas, deporte' },

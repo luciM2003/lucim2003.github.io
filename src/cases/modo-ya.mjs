@@ -36,7 +36,10 @@ export default {
         [t('Tools', 'Herramientas'), 'Flutter, Supabase, Mercado Pago'],
         [t('Status', 'Estado'), t('Pre-launch. Builds run on Android and Windows; restaurants and riders can pre-register', 'Prelanzamiento. Las apps corren en Android y Windows; locales y riders pueden preinscribirse')]
       ],
-      links: [{ href: link, label: t('Visit the launch site', 'Ver el sitio de lanzamiento') }],
+      links: [
+        { page: true, href: `${ctx.root}casos/prototipos/modo-ya.html?lang=${ctx.lang}`, label: t('Try the interactive demo', 'Probar la demo navegable') },
+        { href: link, label: t('Visit the launch site', 'Ver el sitio de lanzamiento') }
+      ],
       note: t(
         'Screens captured from the real apps with sample data: restaurants, people and orders are fictional. The product is in Spanish because its audience is local.',
         'Pantallas capturadas de las apps reales con datos de ejemplo: los locales, las personas y los pedidos son ficticios.'

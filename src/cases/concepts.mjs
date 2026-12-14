@@ -126,6 +126,24 @@ function swapScreens(html, next) {
   return html;
 }
 
+// Cada celda lleva el nombre de su columna (data-th) y la tabla, su tipo:
+// cmp = benchmark de canales, heu = evaluación heurística, task = tareas del test.
+function labelTable(inner) {
+  const head = inner.match(/<thead>([\s\S]*?)<\/thead>/);
+  if (!head) return `<table class="tbl">${inner}</table>`;
+  const cols = [...head[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => c[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+  const kind = /class="me"/.test(head[1]) ? 'cmp' : cols.length === 5 ? 'heu' : 'task';
+  const body = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (row, cells) => {
+    if (/<th scope="col"/.test(cells)) return row;
+    let i = 0;
+    return `<tr>${cells.replace(/<(t[hd])\b([^>]*)>/g, (cell, tag, attrs) => {
+      const label = cols[i++];
+      return tag === 'td' && label ? `<td${attrs} data-th="${label.replace(/"/g, '&quot;')}">` : cell;
+    })}</tr>`;
+  });
+  return `<table class="tbl tbl-${kind}">${body}</table>`;
+}
+
 function parseSections(ctx, slug) {
   const { t, lang } = ctx;
   let html = onlyLang(fs.readFileSync(path.join(here, `concepts/${slug}.html`), 'utf8').replace(/\r\n/g, '\n'), lang);
@@ -141,9 +159,14 @@ function parseSections(ctx, slug) {
   html = html
     .replace(/href="prototipos\/([a-z-]+)\.html"/g, (a, s) => `href="${ctx.root}casos/prototipos/${s}.html?lang=${lang}"`)
     .replace(/<div class="screens">/g, () => `<div class="screens" ${region(t(`Screens, group ${++screens}`, `Pantallas, grupo ${screens}`))}>`)
-    .replace(/<div class="scroll-x rv">/g, () => `<div class="scroll-x" ${region(t(`Table ${++tables}, scrollable`, `Tabla ${tables}, con desplazamiento`))}>`)
+    .replace(/<div class="scroll-x rv">(\s*<table)?/g, (all, table) => (table
+      ? `<div class="scroll-x tbl-w" ${region(t(`Table ${++tables}`, `Tabla ${tables}`))}>${table}`
+      : `<div class="scroll-x" ${region(t('Journey map, scrollable', 'Journey map, con desplazamiento'))}>`))
     .replace(/<thead><tr><th><\/th>/g, '<thead><tr><td></td>')
-    .replace(/<!--[\s\S]*?-->/g, '');
+    .replace(/<!--[\s\S]*?-->/g, '')
+    // Las tablas ya no se deslizan: en el celular se leen como fichas.
+    .replace(/\s*<p class="scroll-hint">([\s\S]*?)<\/p>/g, (all, text) => (/tabla|table/i.test(text) ? '' : all))
+    .replace(/<table class="tbl">([\s\S]*?)<\/table>/g, (all, inner) => labelTable(inner));
   // Pantallas sin barra inferior: llevan menos margen abajo.
   html = html.split('<div class="phone').map((part, i) => (i && !/class="[uw]-tab/.test(part.split('</figure>')[0]) ? part.replace('<div class="screen">', '<div class="screen no-tab">') : part)).join('<div class="phone');
   const out = [];

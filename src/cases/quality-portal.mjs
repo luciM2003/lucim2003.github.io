@@ -35,9 +35,10 @@ export default {
         [t('Tools', 'Herramientas'), 'Figma, React, TypeScript, Supabase, Recharts'],
         [t('Status', 'Estado'), t('In use. The screens come from a demo with sample data', 'En uso. Las pantallas son de una demo con datos de ejemplo')]
       ],
+      links: [{ page: true, href: `${ctx.root}demos/portal-calidad/`, label: t('Try the demo (in Spanish)', 'Probar la demo') }],
       note: t(
-        'Every screen comes from a demo version without the client’s brands. Names, phone numbers and figures are sample data, and no internal information is shown.',
-        'Todas las pantallas son de una versión de demostración sin las marcas del cliente. Los nombres, teléfonos y cifras son datos de ejemplo y no se muestra información interna.'
+        'The screens and the demo come from a version without the client’s brands. Names, phone numbers and figures are sample data, no internal information is shown, and the demo runs in your browser without connecting to any database.',
+        'Las pantallas y la demo son de una versión sin las marcas del cliente. Los nombres, teléfonos y cifras son datos de ejemplo, no se muestra información interna y la demo corre en el navegador, sin conectarse a ninguna base de datos.'
       ),
       exec: {
         problem: t(

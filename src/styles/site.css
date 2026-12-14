@@ -312,7 +312,7 @@ main:focus { outline: none; }
 .cp-cl { font-family: var(--serif); font-size: 1.2rem; margin-top: 6px; line-height: 1.35; }
 .cp-sk { margin-top: 12px; font-size: .9375rem; color: var(--ink-2); }
 .cp-sk b { font-weight: 500; color: var(--ink); }
-.cp-ln { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 16px; }
+.cp-ln, .ft-ln { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 16px; }
 
 /* ---------------------------------------------------------------- archivo */
 .ars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 3.4vw, 52px) var(--gap); }
@@ -885,17 +885,17 @@ figcaption b { font-weight: 600; color: var(--ink); }
   .sws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* cada fila de una tabla se lee como una ficha */
   .tbl-x { overflow: visible; }
-  .tbl { display: block; min-width: 0; }
-  .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .tbl tbody, .tbl tr { display: block; }
-  .tbl tr { display: grid; gap: 8px; padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
-  .tbl th, .tbl td { display: block; padding: 0; border: 0; }
-  .tbl td::before { content: attr(data-th); display: block; font-size: .8125rem; color: var(--muted); margin-bottom: 1px; }
-  .tbl code { white-space: normal; overflow-wrap: anywhere; }
-  .tbl td:last-child > .ok, .tbl td:last-child > .warn { white-space: normal; }
-  .tbl-c tr { grid-template-columns: 60px 76px 1fr; align-items: center; column-gap: 12px; }
-  .tbl-c th { grid-column: 1 / -1; }
-  .tbl-c td::before { display: none; }
+  .tbl-x .tbl { display: block; min-width: 0; }
+  .tbl-x .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl-x .tbl tbody, .tbl-x .tbl tr { display: block; }
+  .tbl-x .tbl tr { display: grid; gap: 8px; padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
+  .tbl-x .tbl th, .tbl-x .tbl td { display: block; padding: 0; border: 0; }
+  .tbl-x .tbl td::before { content: attr(data-th); display: block; font-size: .8125rem; color: var(--muted); margin-bottom: 1px; }
+  .tbl-x .tbl code { white-space: normal; overflow-wrap: anywhere; }
+  .tbl-x .tbl td:last-child > .ok, .tbl-x .tbl td:last-child > .warn { white-space: normal; }
+  .tbl-x .tbl-c tr { grid-template-columns: 60px 76px 1fr; align-items: center; column-gap: 12px; }
+  .tbl-x .tbl-c th { grid-column: 1 / -1; }
+  .tbl-x .tbl-c td::before { display: none; }
   .shw-b { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
 }
 /* El nombre ya encabeza el inicio: en pantallas angostas la marca queda sola y el menú respira. */

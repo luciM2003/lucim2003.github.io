@@ -33,8 +33,8 @@
 <link rel="preload" href="../../../assets/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="../../../assets/fonts/faustina.woff2" as="font" type="font/woff2" crossorigin/>
 <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('lang'),p=null;try{p=localStorage.getItem('lm-lang')}catch(e){}var w=q==='en'||q==='es'?q:p;if(w&&w!==d.lang&&d.dataset.alt)location.replace(d.dataset.alt+location.hash);d.classList.add('js')})()</script>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=9e18216e"/>
-<link rel="stylesheet" href="../../../assets/css/concept.css?v=9336a72d"/>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=defd789f"/>
+<link rel="stylesheet" href="../../../assets/css/concept.css?v=cd1a7673"/>
 <style>:root{--brand:#8a1c3a;--brand-ink:#8a1c3a;--brand-soft:#f8e6ea;--brand-on-dark:#f2a7b8}.vine{background:linear-gradient(180deg,#f6c79f 0,#f2a98a 34%,transparent 34%),repeating-linear-gradient(100deg,#5f7d36 0 7px,#4b6627 7px 15px)}.vine.b{background:linear-gradient(180deg,#e9b3a4 0,#d98c86 30%,transparent 30%),repeating-linear-gradient(80deg,#6b8740 0 6px,#546f2f 6px 13px)}.vine.c{background:linear-gradient(180deg,#f3d3a7 0,#eab27c 38%,transparent 38%),repeating-linear-gradient(95deg,#586f31 0 8px,#465a26 8px 16px)}.u-img .rate{position:absolute;top:8px;left:8px;background:#fff;border-radius:999px;padding:3px 8px;font-size:9.5px;font-weight:700}.qr{width:120px;height:120px;padding:8px;background:#fff;border-radius:12px;box-shadow:0 6px 18px -10px rgba(13,14,16,.3)}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://lucim2003.github.io/nuevoport/#lucia-miranda","name":"Lucía Miranda","jobTitle":"Desarrolladora Front-end, Diseñadora UX/UI y de Producto","url":"https://lucim2003.github.io/nuevoport/","image":"https://lucim2003.github.io/nuevoport/assets/img/portrait-864.webp","email":"mailto:luciacmiranda9@gmail.com","sameAs":["https://www.linkedin.com/in/lucia-miranda-6569841b9"],"address":{"@type":"PostalAddress","addressLocality":"Mendoza","addressCountry":"AR"},"knowsLanguage":["es","en"],"knowsAbout":["UX design","UI design","Product design","UX research","UX writing","Design systems","Information architecture","Interaction design","Accessibility","Product management","Front-end development","React","Next.js","TypeScript"]},{"@type":"CreativeWork","name":"Ruta del Vino","headline":"Ruta del Vino: concepto de planificación de bodegas","description":"Caso conceptual: planificar un día de bodegas como un recorrido con reservas y traslado. Investigación, arquitectura, wireframes, UI y prototipo.","url":"https://lucim2003.github.io/nuevoport/es/proyectos/ruta-del-vino/","inLanguage":"es","image":"https://lucim2003.github.io/nuevoport/assets/og/ruta-del-vino-es.jpg","genre":"Caso de estudio conceptual","creativeWorkStatus":"Concept","author":{"@id":"https://lucim2003.github.io/nuevoport/#lucia-miranda"},"isPartOf":{"@id":"https://lucim2003.github.io/nuevoport/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lucía Miranda","item":"https://lucim2003.github.io/nuevoport/es/"},{"@type":"ListItem","position":2,"name":"Ruta del Vino","item":"https://lucim2003.github.io/nuevoport/es/proyectos/ruta-del-vino/"}]}]}</script>
 </head>
@@ -88,8 +88,8 @@
       <div class="card rv"><span class="big">1</span><h4 class="as-h4">Mapa de empatía</h4><p>Para entender qué genera dudas justo antes de reservar.</p></div>
     </div>
     <h3 class="as-h3 sub rv">Benchmark de canales</h3>
-    <div class="scroll-x" tabindex="0" role="region" aria-label="Tabla 1, con desplazamiento">
-      <table class="tbl">
+    <div class="scroll-x tbl-w" tabindex="0" role="region" aria-label="Tabla 1">
+      <table class="tbl tbl-cmp">
         <thead><tr>
           <th scope="col">Función</th>
           <th scope="col">Web de bodega</th>
@@ -99,17 +99,16 @@
           <th scope="col" class="me">Ruta del Vino</th>
         </tr></thead>
         <tbody>
-          <tr><th scope="row">Varias bodegas juntas</th><td><span class="no"></span></td><td><span class="mid">Paquetes cerrados</span></td><td><span class="no"></span></td><td><span class="yes"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Precio visible</th><td><span class="mid">A veces</span></td><td><span class="yes"></span></td><td><span class="no">"Consultar"</span></td><td><span class="no"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Disponibilidad real</th><td><span class="mid">Algunas</span></td><td><span class="no"></span></td><td><span class="no"></span></td><td><span class="no"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Confirmación inmediata</th><td><span class="mid">Algunas</span></td><td><span class="mid">En horario</span></td><td><span class="no"></span></td><td><span class="no"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Recorrido del día</th><td><span class="no"></span></td><td><span class="yes"></span></td><td><span class="no"></span></td><td><span class="mid">Sólo distancias</span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Traslado integrado</th><td><span class="no"></span></td><td><span class="yes"></span></td><td><span class="no"></span></td><td><span class="no"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">En inglés</th><td><span class="mid">Algunas</span></td><td><span class="yes"></span></td><td><span class="no"></span></td><td><span class="yes"></span></td><td class="me"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Varias bodegas juntas</th><td data-th="Web de bodega"><span class="no"></span></td><td data-th="Agencia"><span class="mid">Paquetes cerrados</span></td><td data-th="Redes y WhatsApp"><span class="no"></span></td><td data-th="Mapas"><span class="yes"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Precio visible</th><td data-th="Web de bodega"><span class="mid">A veces</span></td><td data-th="Agencia"><span class="yes"></span></td><td data-th="Redes y WhatsApp"><span class="no">"Consultar"</span></td><td data-th="Mapas"><span class="no"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Disponibilidad real</th><td data-th="Web de bodega"><span class="mid">Algunas</span></td><td data-th="Agencia"><span class="no"></span></td><td data-th="Redes y WhatsApp"><span class="no"></span></td><td data-th="Mapas"><span class="no"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Confirmación inmediata</th><td data-th="Web de bodega"><span class="mid">Algunas</span></td><td data-th="Agencia"><span class="mid">En horario</span></td><td data-th="Redes y WhatsApp"><span class="no"></span></td><td data-th="Mapas"><span class="no"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Recorrido del día</th><td data-th="Web de bodega"><span class="no"></span></td><td data-th="Agencia"><span class="yes"></span></td><td data-th="Redes y WhatsApp"><span class="no"></span></td><td data-th="Mapas"><span class="mid">Sólo distancias</span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Traslado integrado</th><td data-th="Web de bodega"><span class="no"></span></td><td data-th="Agencia"><span class="yes"></span></td><td data-th="Redes y WhatsApp"><span class="no"></span></td><td data-th="Mapas"><span class="no"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">En inglés</th><td data-th="Web de bodega"><span class="mid">Algunas</span></td><td data-th="Agencia"><span class="yes"></span></td><td data-th="Redes y WhatsApp"><span class="no"></span></td><td data-th="Mapas"><span class="yes"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="scroll-hint">Deslizá la tabla para ver todas las columnas →</p>
     <p class="body rv" style="margin-top:18px"><b>Lectura:</b> las agencias resuelven la logística pero con paquetes cerrados; las bodegas tienen la información pero cada una por separado. Nadie deja combinar libremente y reservar todo junto.</p>
     <h3 class="as-h3 sub rv">Proto-personas</h3>
     <div class="grid g2">
@@ -373,19 +372,18 @@
       <div class="card metric rv"><b>10</b><span>heurísticas revisadas</span></div>
     </div>
     <h3 class="as-h3 sub rv">Hallazgos</h3>
-    <div class="scroll-x" tabindex="0" role="region" aria-label="Tabla 2, con desplazamiento">
-      <table class="tbl">
+    <div class="scroll-x tbl-w" tabindex="0" role="region" aria-label="Tabla 2">
+      <table class="tbl tbl-heu">
         <thead><tr><th scope="col">#</th><th scope="col">Problema y solución</th><th scope="col">Heurística</th><th scope="col">Sev.</th><th scope="col">Estado</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Se podía elegir un horario al que no se llega por la distancia; el aviso aparecía recién en "Recorrido".<small>En la bodega, esos horarios aparecen como "No llegás" antes de elegirlos, con la explicación.</small></td><td>H5 · Prevención de errores</td><td><span class="sev s3">3</span></td><td><span class="estado ok">Corregido</span></td></tr>
-          <tr><td>2</td><td>Quitar una parada del recorrido no se podía deshacer.<small>El aviso de "Quitamos…" trae un botón "Deshacer".</small></td><td>H3 · Control y libertad</td><td><span class="sev s2">2</span></td><td><span class="estado ok">Corregido</span></td></tr>
-          <tr><td>3</td><td>Buscar por zona (por ejemplo "Uco") no devolvía resultados, aunque la gente piensa por zona.<small>El buscador también busca por zona.</small></td><td>H2 · Relación con el mundo real</td><td><span class="sev s2">2</span></td><td><span class="estado ok">Corregido</span></td></tr>
-          <tr><td>4</td><td>"Próximo 12:00" no decía de qué día era el horario.<small>La etiqueta muestra el día: "Sáb 12:00".</small></td><td>H1 · Visibilidad del estado del sistema</td><td><span class="sev s1">1</span></td><td><span class="estado ok">Corregido</span></td></tr>
-          <tr><td>5</td><td>Desde el detalle de una bodega no hay acceso directo al recorrido.<small>Pendiente: hoy se llega con "Volver" o desde el aviso al sumar una bodega.</small></td><td>H7 · Flexibilidad y eficiencia</td><td><span class="sev s1">1</span></td><td><span class="estado pend">Pendiente</span></td></tr>
+          <tr><td data-th="#">1</td><td data-th="Problema y solución">Se podía elegir un horario al que no se llega por la distancia; el aviso aparecía recién en "Recorrido".<small>En la bodega, esos horarios aparecen como "No llegás" antes de elegirlos, con la explicación.</small></td><td data-th="Heurística">H5 · Prevención de errores</td><td data-th="Sev."><span class="sev s3">3</span></td><td data-th="Estado"><span class="estado ok">Corregido</span></td></tr>
+          <tr><td data-th="#">2</td><td data-th="Problema y solución">Quitar una parada del recorrido no se podía deshacer.<small>El aviso de "Quitamos…" trae un botón "Deshacer".</small></td><td data-th="Heurística">H3 · Control y libertad</td><td data-th="Sev."><span class="sev s2">2</span></td><td data-th="Estado"><span class="estado ok">Corregido</span></td></tr>
+          <tr><td data-th="#">3</td><td data-th="Problema y solución">Buscar por zona (por ejemplo "Uco") no devolvía resultados, aunque la gente piensa por zona.<small>El buscador también busca por zona.</small></td><td data-th="Heurística">H2 · Relación con el mundo real</td><td data-th="Sev."><span class="sev s2">2</span></td><td data-th="Estado"><span class="estado ok">Corregido</span></td></tr>
+          <tr><td data-th="#">4</td><td data-th="Problema y solución">"Próximo 12:00" no decía de qué día era el horario.<small>La etiqueta muestra el día: "Sáb 12:00".</small></td><td data-th="Heurística">H1 · Visibilidad del estado del sistema</td><td data-th="Sev."><span class="sev s1">1</span></td><td data-th="Estado"><span class="estado ok">Corregido</span></td></tr>
+          <tr><td data-th="#">5</td><td data-th="Problema y solución">Desde el detalle de una bodega no hay acceso directo al recorrido.<small>Pendiente: hoy se llega con "Volver" o desde el aviso al sumar una bodega.</small></td><td data-th="Heurística">H7 · Flexibilidad y eficiencia</td><td data-th="Sev."><span class="sev s1">1</span></td><td data-th="Estado"><span class="estado pend">Pendiente</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="scroll-hint">Deslizá la tabla para ver todas las columnas →</p>
     <p class="nota">Severidad según la escala de Nielsen: 1 cosmético, 2 menor, 3 mayor, 4 catastrófico. No encontré problemas de severidad 4.</p>
     <h3 class="as-h3 sub rv">Antes y después</h3>
     <div class="decision rv">
@@ -405,14 +403,14 @@
       <div class="card metric rv"><b>SUS ≥ 80</b><span>en ambos idiomas</span></div>
     </div>
     <h3 class="as-h3 sub rv">Tareas del test con usuarios</h3>
-    <div class="scroll-x" tabindex="0" role="region" aria-label="Tabla 3, con desplazamiento">
-      <table class="tbl">
+    <div class="scroll-x tbl-w" tabindex="0" role="region" aria-label="Tabla 3">
+      <table class="tbl tbl-task">
         <thead><tr><th scope="col">#</th><th scope="col">Tarea</th><th scope="col">Éxito si…</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Armá el sábado con tres bodegas en Luján de Cuyo.</td><td>Llega al recorrido con tres paradas sin conflictos de horario.</td></tr>
-          <tr><td>2</td><td>No querés manejar: resolvé cómo moverte.</td><td>Activa el traslado y entiende el nuevo total.</td></tr>
-          <tr><td>3</td><td>Estás en la bodega sin señal: mostrá tu reserva.</td><td>Abre el voucher desde Reservas en modo avión.</td></tr>
-          <tr><td>4</td><td>Cambiá el almuerzo por otra bodega.</td><td>Reemplaza la parada sin rehacer todo el recorrido.</td></tr>
+          <tr><td data-th="#">1</td><td data-th="Tarea">Armá el sábado con tres bodegas en Luján de Cuyo.</td><td data-th="Éxito si…">Llega al recorrido con tres paradas sin conflictos de horario.</td></tr>
+          <tr><td data-th="#">2</td><td data-th="Tarea">No querés manejar: resolvé cómo moverte.</td><td data-th="Éxito si…">Activa el traslado y entiende el nuevo total.</td></tr>
+          <tr><td data-th="#">3</td><td data-th="Tarea">Estás en la bodega sin señal: mostrá tu reserva.</td><td data-th="Éxito si…">Abre el voucher desde Reservas en modo avión.</td></tr>
+          <tr><td data-th="#">4</td><td data-th="Tarea">Cambiá el almuerzo por otra bodega.</td><td data-th="Éxito si…">Reemplaza la parada sin rehacer todo el recorrido.</td></tr>
         </tbody>
       </table>
     </div>

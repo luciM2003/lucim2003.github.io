@@ -33,8 +33,8 @@
 <link rel="preload" href="../../assets/fonts/chivo.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="../../assets/fonts/faustina.woff2" as="font" type="font/woff2" crossorigin/>
 <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('lang'),p=null;try{p=localStorage.getItem('lm-lang')}catch(e){}var w=q==='en'||q==='es'?q:p;if(w&&w!==d.lang&&d.dataset.alt)location.replace(d.dataset.alt+location.hash);d.classList.add('js')})()</script>
-<link rel="stylesheet" href="../../assets/css/site.css?v=9e18216e"/>
-<link rel="stylesheet" href="../../assets/css/concept.css?v=9336a72d"/>
+<link rel="stylesheet" href="../../assets/css/site.css?v=defd789f"/>
+<link rel="stylesheet" href="../../assets/css/concept.css?v=cd1a7673"/>
 <style>:root{--brand:#8a1c3a;--brand-ink:#8a1c3a;--brand-soft:#f8e6ea;--brand-on-dark:#f2a7b8}.vine{background:linear-gradient(180deg,#f6c79f 0,#f2a98a 34%,transparent 34%),repeating-linear-gradient(100deg,#5f7d36 0 7px,#4b6627 7px 15px)}.vine.b{background:linear-gradient(180deg,#e9b3a4 0,#d98c86 30%,transparent 30%),repeating-linear-gradient(80deg,#6b8740 0 6px,#546f2f 6px 13px)}.vine.c{background:linear-gradient(180deg,#f3d3a7 0,#eab27c 38%,transparent 38%),repeating-linear-gradient(95deg,#586f31 0 8px,#465a26 8px 16px)}.u-img .rate{position:absolute;top:8px;left:8px;background:#fff;border-radius:999px;padding:3px 8px;font-size:9.5px;font-weight:700}.qr{width:120px;height:120px;padding:8px;background:#fff;border-radius:12px;box-shadow:0 6px 18px -10px rgba(13,14,16,.3)}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://lucim2003.github.io/nuevoport/#lucia-miranda","name":"Lucía Miranda","jobTitle":"Front-end Developer, UX/UI Designer & Product Designer","url":"https://lucim2003.github.io/nuevoport/","image":"https://lucim2003.github.io/nuevoport/assets/img/portrait-864.webp","email":"mailto:luciacmiranda9@gmail.com","sameAs":["https://www.linkedin.com/in/lucia-miranda-6569841b9"],"address":{"@type":"PostalAddress","addressLocality":"Mendoza","addressCountry":"AR"},"knowsLanguage":["es","en"],"knowsAbout":["UX design","UI design","Product design","UX research","UX writing","Design systems","Information architecture","Interaction design","Accessibility","Product management","Front-end development","React","Next.js","TypeScript"]},{"@type":"CreativeWork","name":"Ruta del Vino","headline":"Ruta del Vino: winery route planning concept","description":"Concept case study: planning a winery day as one route with confirmed bookings and transport. Research, architecture, wireframes, UI and prototype.","url":"https://lucim2003.github.io/nuevoport/work/ruta-del-vino/","inLanguage":"en","image":"https://lucim2003.github.io/nuevoport/assets/og/ruta-del-vino-en.jpg","genre":"Concept case study","creativeWorkStatus":"Concept","author":{"@id":"https://lucim2003.github.io/nuevoport/#lucia-miranda"},"isPartOf":{"@id":"https://lucim2003.github.io/nuevoport/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lucía Miranda","item":"https://lucim2003.github.io/nuevoport/"},{"@type":"ListItem","position":2,"name":"Ruta del Vino","item":"https://lucim2003.github.io/nuevoport/work/ruta-del-vino/"}]}]}</script>
 </head>
@@ -88,8 +88,8 @@
       <div class="card rv"><span class="big">1</span><h4 class="as-h4">Empathy map</h4><p>To understand what causes doubt right before booking.</p></div>
     </div>
     <h3 class="as-h3 sub rv">Channel benchmark</h3>
-    <div class="scroll-x" tabindex="0" role="region" aria-label="Table 1, scrollable">
-      <table class="tbl">
+    <div class="scroll-x tbl-w" tabindex="0" role="region" aria-label="Table 1">
+      <table class="tbl tbl-cmp">
         <thead><tr>
           <th scope="col">Feature</th>
           <th scope="col">Winery site</th>
@@ -99,17 +99,16 @@
           <th scope="col" class="me">Ruta del Vino</th>
         </tr></thead>
         <tbody>
-          <tr><th scope="row">Several wineries together</th><td><span class="no"></span></td><td><span class="mid">Fixed packages</span></td><td><span class="no"></span></td><td><span class="yes"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Visible price</th><td><span class="mid">Sometimes</span></td><td><span class="yes"></span></td><td><span class="no">"Ask us"</span></td><td><span class="no"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Live availability</th><td><span class="mid">Some</span></td><td><span class="no"></span></td><td><span class="no"></span></td><td><span class="no"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Instant confirmation</th><td><span class="mid">Some</span></td><td><span class="mid">Office hours</span></td><td><span class="no"></span></td><td><span class="no"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Day itinerary</th><td><span class="no"></span></td><td><span class="yes"></span></td><td><span class="no"></span></td><td><span class="mid">Distances only</span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">Built-in transport</th><td><span class="no"></span></td><td><span class="yes"></span></td><td><span class="no"></span></td><td><span class="no"></span></td><td class="me"><span class="yes"></span></td></tr>
-          <tr><th scope="row">In English</th><td><span class="mid">Some</span></td><td><span class="yes"></span></td><td><span class="no"></span></td><td><span class="yes"></span></td><td class="me"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Several wineries together</th><td data-th="Winery site"><span class="no"></span></td><td data-th="Agency"><span class="mid">Fixed packages</span></td><td data-th="Social & WhatsApp"><span class="no"></span></td><td data-th="Maps"><span class="yes"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Visible price</th><td data-th="Winery site"><span class="mid">Sometimes</span></td><td data-th="Agency"><span class="yes"></span></td><td data-th="Social & WhatsApp"><span class="no">"Ask us"</span></td><td data-th="Maps"><span class="no"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Live availability</th><td data-th="Winery site"><span class="mid">Some</span></td><td data-th="Agency"><span class="no"></span></td><td data-th="Social & WhatsApp"><span class="no"></span></td><td data-th="Maps"><span class="no"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Instant confirmation</th><td data-th="Winery site"><span class="mid">Some</span></td><td data-th="Agency"><span class="mid">Office hours</span></td><td data-th="Social & WhatsApp"><span class="no"></span></td><td data-th="Maps"><span class="no"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Day itinerary</th><td data-th="Winery site"><span class="no"></span></td><td data-th="Agency"><span class="yes"></span></td><td data-th="Social & WhatsApp"><span class="no"></span></td><td data-th="Maps"><span class="mid">Distances only</span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">Built-in transport</th><td data-th="Winery site"><span class="no"></span></td><td data-th="Agency"><span class="yes"></span></td><td data-th="Social & WhatsApp"><span class="no"></span></td><td data-th="Maps"><span class="no"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
+          <tr><th scope="row">In English</th><td data-th="Winery site"><span class="mid">Some</span></td><td data-th="Agency"><span class="yes"></span></td><td data-th="Social & WhatsApp"><span class="no"></span></td><td data-th="Maps"><span class="yes"></span></td><td class="me" data-th="Ruta del Vino"><span class="yes"></span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="scroll-hint">Swipe the table to see every column →</p>
     <p class="body rv" style="margin-top:18px"><b>Takeaway:</b> agencies handle logistics but with fixed packages; wineries have the information but each one separately. Nobody lets you mix freely and book everything at once.</p>
     <h3 class="as-h3 sub rv">Proto-personas</h3>
     <div class="grid g2">
@@ -373,19 +372,18 @@
       <div class="card metric rv"><b>10</b><span>heuristics reviewed</span></div>
     </div>
     <h3 class="as-h3 sub rv">Findings</h3>
-    <div class="scroll-x" tabindex="0" role="region" aria-label="Table 2, scrollable">
-      <table class="tbl">
+    <div class="scroll-x tbl-w" tabindex="0" role="region" aria-label="Table 2">
+      <table class="tbl tbl-heu">
         <thead><tr><th scope="col">#</th><th scope="col">Issue and fix</th><th scope="col">Heuristic</th><th scope="col">Sev.</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>You could pick a time you can't reach because of the distance; the warning only showed up in "Recorrido".<small>In the winery screen those slots now show "No llegás" before you pick them, with an explanation.</small></td><td>H5 · Error prevention</td><td><span class="sev s3">3</span></td><td><span class="estado ok">Fixed</span></td></tr>
-          <tr><td>2</td><td>Removing a stop couldn't be undone.<small>The "Removed…" notice now has an "Undo" button.</small></td><td>H3 · User control and freedom</td><td><span class="sev s2">2</span></td><td><span class="estado ok">Fixed</span></td></tr>
-          <tr><td>3</td><td>Searching by area (e.g. "Uco") returned nothing, even though people think in areas.<small>Search now matches areas too.</small></td><td>H2 · Match with the real world</td><td><span class="sev s2">2</span></td><td><span class="estado ok">Fixed</span></td></tr>
-          <tr><td>4</td><td>"Next 12:00" didn't say which day the slot was on.<small>The label now shows the day: "Sáb 12:00".</small></td><td>H1 · Visibility of system status</td><td><span class="sev s1">1</span></td><td><span class="estado ok">Fixed</span></td></tr>
-          <tr><td>5</td><td>There's no direct way to the route from a winery's detail.<small>Pending: today you get there via "Back" or from the notice after adding a winery.</small></td><td>H7 · Flexibility and efficiency</td><td><span class="sev s1">1</span></td><td><span class="estado pend">Pending</span></td></tr>
+          <tr><td data-th="#">1</td><td data-th="Issue and fix">You could pick a time you can't reach because of the distance; the warning only showed up in "Recorrido".<small>In the winery screen those slots now show "No llegás" before you pick them, with an explanation.</small></td><td data-th="Heuristic">H5 · Error prevention</td><td data-th="Sev."><span class="sev s3">3</span></td><td data-th="Status"><span class="estado ok">Fixed</span></td></tr>
+          <tr><td data-th="#">2</td><td data-th="Issue and fix">Removing a stop couldn't be undone.<small>The "Removed…" notice now has an "Undo" button.</small></td><td data-th="Heuristic">H3 · User control and freedom</td><td data-th="Sev."><span class="sev s2">2</span></td><td data-th="Status"><span class="estado ok">Fixed</span></td></tr>
+          <tr><td data-th="#">3</td><td data-th="Issue and fix">Searching by area (e.g. "Uco") returned nothing, even though people think in areas.<small>Search now matches areas too.</small></td><td data-th="Heuristic">H2 · Match with the real world</td><td data-th="Sev."><span class="sev s2">2</span></td><td data-th="Status"><span class="estado ok">Fixed</span></td></tr>
+          <tr><td data-th="#">4</td><td data-th="Issue and fix">"Next 12:00" didn't say which day the slot was on.<small>The label now shows the day: "Sáb 12:00".</small></td><td data-th="Heuristic">H1 · Visibility of system status</td><td data-th="Sev."><span class="sev s1">1</span></td><td data-th="Status"><span class="estado ok">Fixed</span></td></tr>
+          <tr><td data-th="#">5</td><td data-th="Issue and fix">There's no direct way to the route from a winery's detail.<small>Pending: today you get there via "Back" or from the notice after adding a winery.</small></td><td data-th="Heuristic">H7 · Flexibility and efficiency</td><td data-th="Sev."><span class="sev s1">1</span></td><td data-th="Status"><span class="estado pend">Pending</span></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="scroll-hint">Swipe the table to see every column →</p>
     <p class="nota">Severity on Nielsen's scale: 1 cosmetic, 2 minor, 3 major, 4 catastrophic. I found no severity-4 issues.</p>
     <h3 class="as-h3 sub rv">Before and after</h3>
     <div class="decision rv">
@@ -405,14 +403,14 @@
       <div class="card metric rv"><b>SUS ≥ 80</b><span>in both languages</span></div>
     </div>
     <h3 class="as-h3 sub rv">User test tasks</h3>
-    <div class="scroll-x" tabindex="0" role="region" aria-label="Table 3, scrollable">
-      <table class="tbl">
+    <div class="scroll-x tbl-w" tabindex="0" role="region" aria-label="Table 3">
+      <table class="tbl tbl-task">
         <thead><tr><th scope="col">#</th><th scope="col">Task</th><th scope="col">Success if…</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Plan Saturday with three wineries in Luján de Cuyo.</td><td>Reaches the route with three stops and no time conflicts.</td></tr>
-          <tr><td>2</td><td>You don't want to drive: sort out transport.</td><td>Turns on transport and understands the new total.</td></tr>
-          <tr><td>3</td><td>You're at the winery with no signal: show your booking.</td><td>Opens the voucher from Bookings in airplane mode.</td></tr>
-          <tr><td>4</td><td>Swap the lunch for another winery.</td><td>Replaces the stop without redoing the whole route.</td></tr>
+          <tr><td data-th="#">1</td><td data-th="Task">Plan Saturday with three wineries in Luján de Cuyo.</td><td data-th="Success if…">Reaches the route with three stops and no time conflicts.</td></tr>
+          <tr><td data-th="#">2</td><td data-th="Task">You don't want to drive: sort out transport.</td><td data-th="Success if…">Turns on transport and understands the new total.</td></tr>
+          <tr><td data-th="#">3</td><td data-th="Task">You're at the winery with no signal: show your booking.</td><td data-th="Success if…">Opens the voucher from Bookings in airplane mode.</td></tr>
+          <tr><td data-th="#">4</td><td data-th="Task">Swap the lunch for another winery.</td><td data-th="Success if…">Replaces the stop without redoing the whole route.</td></tr>
         </tbody>
       </table>
     </div>

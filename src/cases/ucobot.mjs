@@ -37,6 +37,7 @@ export default {
         [t('Status', 'Estado'), t('Live. Public site, API documentation and desktop and Android apps (version 1.2.5, October 2026)', 'Publicado. Sitio, documentación de API y apps de escritorio y Android (versión 1.2.5, octubre de 2026)')]
       ],
       links: [
+        { href: link + 'register', label: t('Try it free for 14 days', 'Probarlo gratis 14 días') },
         { href: link, label: t('Visit UcoBot', 'Ver UcoBot') },
         { href: link + 'docs/api', label: t('API documentation', 'Documentación de la API') }
       ],
