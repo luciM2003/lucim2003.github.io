@@ -4,7 +4,8 @@
     const idioma = nuevo === 'es' ? 'es' : 'en';
     document.documentElement.lang = idioma;
     document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === idioma)));
-    document.querySelectorAll('[data-href-en]').forEach((a) => { a.href = a.dataset[idioma === 'es' ? 'hrefEs' : 'hrefEn']; });
+    // Si se abrió desde el portfolio, «Volver» lleva a esa página (ver assets/js/volver.js).
+    document.querySelectorAll('[data-href-en]').forEach((a) => { a.href = window.lmVolver ? window.lmVolver.url : a.dataset[idioma === 'es' ? 'hrefEs' : 'hrefEn']; });
     const t = document.querySelector('meta[name="title-' + idioma + '"]');
     if (t) document.title = t.content;
     window.dispatchEvent(new Event('idioma'));
@@ -14,6 +15,13 @@
         localStorage.setItem('language', idioma);
       } catch (e) {}
     }
+  }
+  if (window.lmVolver && window.lmVolver.inicio) {
+    document.querySelectorAll('[data-href-en]').forEach((a) => {
+      const barra = a.classList.contains('back');
+      a.querySelector('[data-lang="es"]').textContent = barra ? 'Volver al portfolio' : 'Portfolio';
+      a.querySelector('[data-lang="en"]').textContent = barra ? 'Back to the portfolio' : 'Portfolio';
+    });
   }
   document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setIdioma(b.dataset.setLang, true)));
   let previo = null;

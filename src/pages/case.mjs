@@ -14,7 +14,7 @@ export function casePage(ctx, c, next, versions) {
   const num = (i) => String(i + 1).padStart(2, '0');
   const toc = d.sections.map((s, i) => `<li><a href="#${s.id}"><span>${num(i)}</span>${s.label}</a></li>`).join('');
   const links = (d.links || [])
-    .map((l, i) => (l.internal ? `<a class="btn${i ? ' btn-o' : ''}" href="${l.href}" data-live="${name}">${icon('hand')}${l.label}</a>` : l.page ? `<a class="btn${i ? ' btn-o' : ''}" href="${l.href}">${icon('hand')}${l.label}</a>` : ext(ctx, l.href, l.label, `btn${i ? ' btn-o' : ''}`)))
+    .map((l, i) => (l.volver ? `<a class="btn${i ? ' btn-o' : ''}" href="${l.href}" data-volver-ext>${icon('hand')}${l.label}</a>` : l.internal ? `<a class="btn${i ? ' btn-o' : ''}" href="${l.href}" data-live="${name}">${icon('hand')}${l.label}</a>` : l.page ? `<a class="btn${i ? ' btn-o' : ''}" href="${l.href}">${icon('hand')}${l.label}</a>` : ext(ctx, l.href, l.label, `btn${i ? ' btn-o' : ''}`)))
     .join('');
   const exec = `<section class="ex" aria-labelledby="ex-h"><div class="wrap"><h2 id="ex-h" class="ex-h">${t('In one minute', 'En un minuto')}</h2><div class="ex-g"><div><h3>${t('Problem', 'Problema')}</h3><p>${d.exec.problem}</p></div><div><h3>${t('Approach', 'Enfoque')}</h3><p>${d.exec.approach}</p></div><div><h3>${t('Outcome', 'Resultado')}</h3><p>${d.exec.outcome}</p></div></div></div></section>`;
   const sections = d.sections

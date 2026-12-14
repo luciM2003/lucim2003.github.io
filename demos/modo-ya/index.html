@@ -13,6 +13,8 @@
 <link rel="preload" href="fonts/BeVietnamPro-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="app.css">
+<!-- Transición suave desde y hacia el portfolio: tiene que estar en la página, no en app.css. -->
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 </head>
 <body>
 <header class="bar">
@@ -28,6 +30,7 @@
 <div class="guide" id="guide" aria-live="polite"></div>
 <main class="stage" id="stage"></main>
 <noscript><p style="padding:24px">Esta demo necesita JavaScript. / This demo needs JavaScript.</p></noscript>
+<script src="../../assets/js/volver.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

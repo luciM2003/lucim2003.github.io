@@ -4,6 +4,55 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
 
+  // ------------------------------------------------------------ volver de una demo
+  // Al abrir una demo se guarda desde dónde, para que su botón «Volver» traiga a esta misma página
+  // y al mismo lugar (lo lee assets/js/volver.js en las demos del sitio). Padel Hub está en otro
+  // dominio: se le pasa la dirección de vuelta en ?volver= y se abre en la misma pestaña.
+  const DEMO = /\/(demos\/[^/]+\/|casos\/prototipos\/[^/]+\.html)|^https:\/\/stitchpadelhubmendoza\.vercel\.app\//;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !DEMO.test(a.href)) return;
+    const h = a.getAttribute('href');
+    try {
+      sessionStorage.setItem('lm-volver', JSON.stringify({
+        u: location.pathname + location.search,
+        h,
+        i: $$('a[href]').filter((x) => x.getAttribute('href') === h).indexOf(a),
+        t: Math.round(a.getBoundingClientRect().top),
+        y: Math.round(scrollY)
+      }));
+    } catch (err) { /* sin almacenamiento disponible */ }
+    if (a.hasAttribute('data-volver-ext')) {
+      const u = new URL(a.href);
+      u.searchParams.set('volver', location.origin + location.pathname + location.search + '#volver');
+      a.href = u.href;
+    }
+  }, true);
+  if (location.hash === '#volver') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    let v = null;
+    try { v = JSON.parse(sessionStorage.getItem('lm-volver') || 'null'); } catch (err) { /* sin almacenamiento disponible */ }
+    if (v && v.u === location.pathname + location.search) {
+      // La página termina de acomodarse después de este script (escenas, imágenes, grupos plegados):
+      // se corrige unos cuadros más hasta que el enlace quede quieto, salvo que la persona ya se mueva.
+      const target = () => {
+        const a = $$('a[href]').filter((x) => x.getAttribute('href') === v.h)[v.i];
+        return Math.max(0, Math.round(a ? a.getBoundingClientRect().top + scrollY - v.t : v.y));
+      };
+      let stop = false, n = 0, calm = 0;
+      const quit = () => { stop = true; };
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, quit, { once: true, passive: true }));
+      const step = () => {
+        if (stop) return;
+        const y = target();
+        if (Math.abs(y - scrollY) > 1) { scrollTo({ top: y, behavior: 'instant' }); calm = 0; } else calm++;
+        if (++n < 150 && calm < 20) requestAnimationFrame(step);
+      };
+      step();
+      addEventListener('load', () => { n = 0; calm = 0; step(); }, { once: true });
+    }
+  }
+
   // ------------------------------------------------------------ idioma
   // Se guarda sólo si la persona lo elige. `language` es la clave que usan los prototipos.
   $$('a[data-lang]').forEach((a) =>

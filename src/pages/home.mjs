@@ -52,6 +52,8 @@ function hero(ctx) {
 // Botón para usar la demo de cada proyecto: dentro del sitio o en el producto publicado.
 const demo = (ctx, d, name) => {
   const label = `${icon('hand')}${pick(ctx, d.label)}<span class="vh"> ${ctx.t('of', 'de')} ${name}</span>`;
+  // volver: la demo externa tiene botón para volver acá, así que se abre en la misma pestaña (assets/js/site.js).
+  if (d.url && d.volver) return `<a class="btn btn-s" href="${d.url}" data-volver-ext>${label}</a>`;
   return d.url
     ? `<a class="btn btn-s" href="${d.url}" target="_blank" rel="noopener">${label}<span class="vh"> (${ctx.t('opens in a new tab', 'se abre en otra pestaña')})</span></a>`
     : `<a class="btn btn-s" href="${ctx.root}${d.path}${d.lang || d.path.endsWith('.html') ? `?lang=${ctx.lang}` : ''}">${label}</a>`;

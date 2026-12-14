@@ -244,7 +244,7 @@
     if (g.role && S.role !== g.role) btns = `<button type="button" class="g1" data-a="role" data-v="${g.role}">${L('Ir a', 'Go to')} ${ROLE_N[g.role]} ${ic('arrowR', 'i-s')}</button><button type="button" class="g2" data-a="auto">${L('Hacelo por mí', 'Do it for me')}</button>`;
     else if (g.role) btns = `<button type="button" class="g1" data-a="auto">${L('Hacelo por mí', 'Do it for me')} ${ic('arrowR', 'i-s')}</button>`;
     else btns = (S.role !== 'admin' ? `<button type="button" class="g1" data-a="role" data-v="admin">${L('Ver Administración', 'See Admin')}</button>` : '') + `<button type="button" class="g2" data-a="reset">${ic('refresh', 'i-s')} ${L('Empezar de nuevo', 'Start over')}</button>`;
-    $('#guide').innerHTML = `<div class="gt"><b>${g.n <= 10 ? L(`Paso ${g.n} de 10`, `Step ${g.n} of 10`) : L('Listo', 'Done')}</b> <span>${esc(t)}</span></div><div class="ga">${btns}</div>`;
+    $('#guide').innerHTML = `<i class="gbar" aria-hidden="true" style="width:${g.n <= 10 ? (g.n - 1) * 10 : 100}%"></i><div class="gt"><b>${g.n <= 10 ? L(`Paso ${g.n} de 10`, `Step ${g.n} of 10`) : L('Listo', 'Done')}</b> <span>${esc(t)}</span></div><div class="ga">${btns}</div>`;
   }
 
   const STEPS = [
@@ -257,7 +257,7 @@
     const who = S.role === 'cliente'
       ? [L('Martina pide desde su casa', 'Martina orders from home'), L('Elige, paga y sigue su pedido en el mapa, sin llamar a nadie.', 'She chooses, pays and follows the order on the map without calling anyone.')]
       : [L('Marcos reparte en moto', 'Marcos delivers by motorbike'), L('Una acción por pantalla: ir, retirar, salir, entregar.', 'One action per screen: go, pick up, leave, deliver.')];
-    return `<aside class="aside"><h2>${who[0]}</h2><p>${who[1]}</p><ol>${STEPS.map(([r, s], i) => `<li class="${i + 1 < n ? 'done' : i + 1 === n ? 'on' : ''}"><i>${i + 1 < n ? '✓' : i + 1}</i><span>${s} <span class="muted small">· ${ROLE_N[r]}</span></span></li>`).join('')}</ol>
+    return `<aside class="aside"><div class="ov">${ROLE_N[S.role]}</div><h2>${who[0]}</h2><p>${who[1]}</p><ol>${STEPS.map(([r, s], i) => `<li class="${i + 1 < n ? 'done' : i + 1 === n ? 'on' : ''}"><i>${i + 1 < n ? '✓' : i + 1}</i><span>${s} <span class="muted small">· ${ROLE_N[r]}</span></span></li>`).join('')}</ol>
     <p class="fine">${L('Recreación interactiva de la app real, con sus textos y su diseño, y con datos de ejemplo: no se cobra ni se envía nada. La app está hecha en Flutter con Supabase.', 'Interactive recreation of the real app, with its copy and design and sample data: nothing is charged or sent. The app is built in Flutter with Supabase.')}</p></aside>`;
   }
 
@@ -798,8 +798,10 @@
   // Barra fija de la demo
   const back = EN ? '../../work/modo-ya/#solution' : '../../es/proyectos/modo-ya/#solution';
   document.documentElement.lang = EN ? 'en' : 'es';
-  $('#back').href = back;
-  $('#back span').textContent = L('Volver al caso', 'Back to the case');
+  // Si se abrió desde el portfolio, «Volver» lleva a esa página (ver assets/js/volver.js).
+  const vu = window.lmVolver;
+  $('#back').href = vu ? vu.url : back;
+  $('#back span').textContent = vu && vu.inicio ? L('Volver al portfolio', 'Back to the portfolio') : L('Volver al caso', 'Back to the case');
   $('#dm-sub').textContent = L('Demo interactiva', 'Interactive demo');
   $('#roles').setAttribute('aria-label', L('Ver la app como', 'See the app as'));
   $('#about span').textContent = L('Sobre la demo', 'About');

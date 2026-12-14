@@ -36,7 +36,7 @@ export default {
         [t('Tools', 'Herramientas'), 'React, Vite, Tailwind CSS, Supabase'],
         [t('Status', 'Estado'), t('Working demo with sample data. Payment is simulated and there is no club pilot yet', 'Demo funcional con datos de ejemplo. El pago está simulado y todavía no hay piloto con un club')]
       ],
-      links: [{ href: link, label: t('Try the demo, no account needed', 'Probar la demo, sin cuenta') }],
+      links: [{ href: link, volver: true, label: t('Try the demo, no account needed', 'Probar la demo, sin cuenta') }],
       note: t(
         'In the demo the product appears under its working name, Padel Pro. Tournaments need a connected backend, so the demo shows them empty.',
         'En la demo el producto aparece con su nombre de trabajo, Padel Pro. Los torneos necesitan el backend conectado, por eso ahí se ven vacíos.'

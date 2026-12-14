@@ -66,7 +66,7 @@ export const FEATURED = [
   },
   {
     slug: 'padel-hub',
-    demo: { url: 'https://stitchpadelhubmendoza.vercel.app/', label: { en: 'Try the demo, no account needed', es: 'Probar la demo, sin cuenta' } },
+    demo: { url: 'https://stitchpadelhubmendoza.vercel.app/', volver: true, label: { en: 'Try the demo, no account needed', es: 'Probar la demo, sin cuenta' } },
     stack: ['React', 'Vite', 'Tailwind CSS', 'Supabase'],
     name: { en: 'Padel Hub', es: 'Padel Hub' },
     type: { en: 'Booking platform, sports', es: 'Plataforma de reservas, deporte' },
