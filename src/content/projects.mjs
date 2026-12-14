@@ -9,7 +9,7 @@ const D = { en: 'Timeline', es: 'Duración' };
 export const FEATURED = [
   {
     slug: 'modo-ya',
-    demo: { path: 'casos/prototipos/modo-ya.html', label: { en: 'Try the interactive demo', es: 'Probar la demo navegable' } },
+    demo: { path: 'demos/modo-ya/', lang: true, label: { en: 'Try the interactive demo', es: 'Probar la demo interactiva' } },
     stack: ['Flutter', 'Supabase', 'Mercado Pago'],
     name: { en: 'MODO YA', es: 'MODO YA' },
     type: { en: 'Digital marketplace, mobile and web', es: 'Marketplace digital, móvil y web' },

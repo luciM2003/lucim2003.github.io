@@ -54,7 +54,7 @@ const demo = (ctx, d, name) => {
   const label = `${icon('hand')}${pick(ctx, d.label)}<span class="vh"> ${ctx.t('of', 'de')} ${name}</span>`;
   return d.url
     ? `<a class="btn btn-s" href="${d.url}" target="_blank" rel="noopener">${label}<span class="vh"> (${ctx.t('opens in a new tab', 'se abre en otra pestaña')})</span></a>`
-    : `<a class="btn btn-s" href="${ctx.root}${d.path}${d.path.endsWith('.html') ? `?lang=${ctx.lang}` : ''}">${label}</a>`;
+    : `<a class="btn btn-s" href="${ctx.root}${d.path}${d.lang || d.path.endsWith('.html') ? `?lang=${ctx.lang}` : ''}">${label}</a>`;
 };
 
 function work(ctx) {

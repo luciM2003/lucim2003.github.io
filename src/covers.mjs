@@ -32,10 +32,10 @@ const COVERS = {
       { en: 'A 4-digit code closes it', es: 'Un código de 4 dígitos lo cierra' }
     ],
     layers: [
-      ['lt', ['modoya-a-live'], 25, 4.6, 50, 17, 8, 116, { tag: ['Admin', 'Administración'], on: [3] }],
-      ['tb', [f('modoya-l-kitchen', 0, 1), f('modoya-l-ready', 2), f('modoya-l-sent', 3, 4)], 36.6, 25, 26.8, 24, 62, 70, { tag: ['Restaurant', 'Local'], on: [1] }],
-      ['ph', [f('modoya-c-cart', 0), f('modoya-c-kitchen', 1, 2), f('modoya-c-way', 3), f('modoya-c-done', 4)], 9.5, 8.2, 15.2, 5, 30, 41, { tag: ['Customer', 'Cliente'], on: [0, 3] }],
-      ['ph', [f('modoya-r-home', 0, 1), f('modoya-r-pickup', 2), f('modoya-r-way', 3), f('modoya-r-done', 4)], 75.6, 8.2, 15.2, 54, 20, 41, { tag: ['Rider', 'Rider'], on: [2, 4] }]
+      // Tres dispositivos sin encimarse: el local al centro y los dos teléfonos a los costados.
+      ['tb', [f('modoya-l-kitchen', 0, 1), f('modoya-l-ready', 2), f('modoya-l-sent', 3, 4)], 28, 11, 44, 6, 7, 88, { tag: ['Restaurant', 'Local'], on: [1, 3] }],
+      ['ph', [f('modoya-c-cart', 0), f('modoya-c-kitchen', 1, 2), f('modoya-c-way', 3), f('modoya-c-done', 4)], 8.5, 8.5, 16, 5, 52, 42, { tag: ['Customer', 'Cliente'], on: [0, 3] }],
+      ['ph', [f('modoya-r-home', 0, 1), f('modoya-r-pickup', 2), f('modoya-r-way', 3), f('modoya-r-done', 4)], 75.5, 8.5, 16, 53, 46, 42, { tag: ['Rider', 'Rider'], on: [2, 3, 4] }]
     ]
   },
   ucobot: {

@@ -23,8 +23,8 @@ export default {
         'Un pedido, cuatro personas que necesitan cosas distintas. El trabajo de diseño fue ponerlas de acuerdo.'
       ),
       coverAlt: t(
-        'The same MODO YA order on four devices: the customer’s phone, the restaurant’s tablet, the rider’s phone and the admin’s live map.',
-        'El mismo pedido de MODO YA en cuatro dispositivos: el teléfono del cliente, la tableta del local, el teléfono del rider y el mapa en vivo de administración.'
+        'The same MODO YA order on three devices: the customer’s phone, the restaurant’s tablet and the rider’s phone.',
+        'El mismo pedido de MODO YA en tres dispositivos: el teléfono del cliente, la tableta del local y el teléfono del rider.'
       ),
       overview: [
         [t('Industry', 'Industria'), t('Local commerce and logistics', 'Comercio local y logística')],
@@ -37,12 +37,12 @@ export default {
         [t('Status', 'Estado'), t('Pre-launch. Builds run on Android and Windows; restaurants and riders can pre-register', 'Prelanzamiento. Las apps corren en Android y Windows; locales y riders pueden preinscribirse')]
       ],
       links: [
-        { page: true, href: `${ctx.root}casos/prototipos/modo-ya.html?lang=${ctx.lang}`, label: t('Try the interactive demo', 'Probar la demo navegable') },
+        { page: true, href: `${ctx.root}demos/modo-ya/?lang=${ctx.lang}`, label: t('Try the interactive demo', 'Probar la demo interactiva') },
         { href: link, label: t('Visit the launch site', 'Ver el sitio de lanzamiento') }
       ],
       note: t(
-        'Screens captured from the real apps with sample data: restaurants, people and orders are fictional. The product is in Spanish because its audience is local.',
-        'Pantallas capturadas de las apps reales con datos de ejemplo: los locales, las personas y los pedidos son ficticios.'
+        'Screens captured from the real apps with sample data: restaurants, people and orders are fictional. The demo is an interactive web recreation of the four roles, with the same copy and design and nothing real behind it. The product is in Spanish because its audience is local.',
+        'Pantallas capturadas de las apps reales con datos de ejemplo: los locales, las personas y los pedidos son ficticios. La demo es una recreación web interactiva de los cuatro roles, con los mismos textos y el mismo diseño, sin nada real detrás.'
       ),
       exec: {
         problem: t(
