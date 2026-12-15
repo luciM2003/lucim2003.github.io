@@ -2,7 +2,7 @@
 <html lang="en" data-alt="/es/">
 <head>
 <meta charset="utf-8"/>
-<script>if(/^\/nuevoport(\/|$)/.test(location.pathname))location.replace((location.pathname.replace(/^\/nuevoport/,'')||'/')+location.search+location.hash)</script>
+<script>(function(){var l=location,p=l.pathname.replace(/^\/nuevoport(?=\/|$)/,'')||'/',m=p.match(/^\/certifictes\/cv(-en|-es)?\.pdf$/i);if(m)p=(m[1]?m[1].toLowerCase()==='-es':/^es/i.test(navigator.language||''))?'/cv/Lucia-Miranda-CV-ES.pdf':'/cv/Lucia-Miranda-CV-EN.pdf';if(p!==l.pathname)l.replace(p+l.search+l.hash)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Page not found | Lucía Miranda</title>
 <meta name="description" content="This page doesn’t exist or has moved."/>

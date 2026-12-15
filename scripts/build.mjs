@@ -32,7 +32,11 @@ const OLD = {
 // Hasta diciembre de 2026 el sitio vivía en /nuevoport/ (lucim2003.github.io/nuevoport).
 // Esas direcciones están en CVs y mensajes ya enviados: se redirigen a las nuevas.
 const OLD_BASE = '/nuevoport/';
-const MOVED = String.raw`<script>if(/^\/nuevoport(\/|$)/.test(location.pathname))location.replace((location.pathname.replace(/^\/nuevoport/,'')||'/')+location.search+location.hash)</script>`;
+// Para las direcciones viejas sin página propia, desde la 404: /nuevoport/* (demos, PDFs) y los CV
+// que enlazaba el sitio anterior (certifictes/cv*.pdf, ya borrados), que llevan al CV vigente.
+const CV_ES = SITE.base + SITE.cv.es.file;
+const CV_EN = SITE.base + SITE.cv.en.file;
+const MOVED = String.raw`<script>(function(){var l=location,p=l.pathname.replace(/^\/nuevoport(?=\/|$)/,'')||'/',m=p.match(/^\/certifictes\/cv(-en|-es)?\.pdf$/i);if(m)p=(m[1]?m[1].toLowerCase()==='-es':/^es/i.test(navigator.language||''))?'${CV_ES}':'${CV_EN}';if(p!==l.pathname)l.replace(p+l.search+l.hash)})()</script>`;
 
 // Git en Windows entrega las fuentes con CRLF: se normalizan para que el resultado sea el mismo en cualquier equipo.
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
