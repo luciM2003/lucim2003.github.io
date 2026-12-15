@@ -4,7 +4,8 @@
 (function () {
   var v = null;
   try { v = JSON.parse(sessionStorage.getItem('lm-volver') || 'null'); } catch (e) { /* sin almacenamiento */ }
-  var ok = v && typeof v.u === 'string' && /^\/[\w-]/.test(v.u) && !/\/(demos|casos)\//.test(v.u);
+  // Solo rutas del mismo sitio: empieza con una barra (la portada en inglés es "/") y nunca con "//" o "/\".
+  var ok = v && typeof v.u === 'string' && /^\/(?![\/\\])/.test(v.u) && !/\/(demos|casos)\//.test(v.u);
   window.lmVolver = ok ? {
     url: v.u + '#volver',
     inicio: !/\/(work|proyectos)\/[^/?#]+\//.test(v.u),

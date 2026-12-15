@@ -20,7 +20,7 @@ const send = (res, code, file) => {
 
 http
   .createServer((req, res) => {
-    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/^\/nuevoport(?=\/|$)/, '') || '/';
+    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     let file = path.normalize(path.join(ROOT, pathname));
     if (file !== ROOT && !file.startsWith(ROOT + path.sep)) {
       res.writeHead(403);

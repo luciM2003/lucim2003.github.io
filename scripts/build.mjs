@@ -29,6 +29,11 @@ const OLD = {
   'casos/alcancia.html': 'alcancia'
 };
 
+// Hasta diciembre de 2026 el sitio vivía en /nuevoport/ (lucim2003.github.io/nuevoport).
+// Esas direcciones están en CVs y mensajes ya enviados: se redirigen a las nuevas.
+const OLD_BASE = '/nuevoport/';
+const MOVED = String.raw`<script>if(/^\/nuevoport(\/|$)/.test(location.pathname))location.replace((location.pathname.replace(/^\/nuevoport/,'')||'/')+location.search+location.hash)</script>`;
+
 // Git en Windows entrega las fuentes con CRLF: se normalizan para que el resultado sea el mismo en cualquier equipo.
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const write = (p, s) => {
@@ -88,7 +93,9 @@ export function build() {
     .replace(/<link rel="canonical"[^>]*>\n?/, '')
     .replace(/<link rel="alternate"[^>]*>\n?/g, '')
     .replace(/(href|src|data-alt)="\.\/([^"]*)"/g, (a, k, r) => `${k}="${SITE.base}${r}"`)
-    .replace(/<script>\(function\(\)\{var d[\s\S]*?<\/script>/, '');
+    .replace(/<script>\(function\(\)\{var d[\s\S]*?<\/script>/, '')
+    // Cualquier dirección vieja que no tenga redirección propia (demos, PDFs) llega acá.
+    .replace('<meta charset="utf-8"/>', (m) => (SITE.base === OLD_BASE ? m : `${m}\n${MOVED}`));
   write('404.html', nf);
 
   // Redirecciones desde las direcciones anteriores, conservando el idioma y la sección.
@@ -120,6 +127,23 @@ export function build() {
 <meta http-equiv="refresh" content="0; url=${to}"/></head>
 <body><p><a href="${to}">${name}</a></p></body></html>
 `);
+  }
+
+  // Las páginas de la dirección anterior (/nuevoport/...) llevan a las mismas páginas en la nueva.
+  if (SITE.base !== OLD_BASE) {
+    for (const u of urls) {
+      for (const lang of LANGS) {
+        const to = SITE.base + u[lang];
+        const text = lang === 'es' ? 'El portfolio cambió de dirección. Ir a la página' : 'The portfolio has moved. Go to the page';
+        write(`${OLD_BASE.slice(1)}${u[lang]}index.html`, `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Lucía Miranda</title>
+<meta name="robots" content="noindex"/><link rel="canonical" href="${SITE.origin}${to}"/>
+<script>location.replace('${to}'+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${to}"/></head>
+<body><p><a href="${to}">${text}</a></p></body></html>
+`);
+      }
+    }
   }
 
   const today = new Date().toISOString().slice(0, 10);

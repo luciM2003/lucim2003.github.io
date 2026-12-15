@@ -1,7 +1,7 @@
 // Datos generales del sitio. Los datos profesionales salen del CV vigente (carpeta /cv).
 export const SITE = {
   origin: 'https://lucim2003.github.io',
-  base: '/nuevoport/',
+  base: '/',
   name: 'Lucía Miranda',
   email: 'luciacmiranda9@gmail.com',
   linkedin: 'https://www.linkedin.com/in/lucia-miranda-6569841b9',

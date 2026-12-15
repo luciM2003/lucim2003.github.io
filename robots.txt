@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /nuevoport/src/
-Disallow: /nuevoport/scripts/
+Disallow: /src/
+Disallow: /scripts/
 
-Sitemap: https://lucim2003.github.io/nuevoport/sitemap.xml
+Sitemap: https://lucim2003.github.io/sitemap.xml

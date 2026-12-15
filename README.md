@@ -1,7 +1,7 @@
 # Lucía Miranda · Portfolio
 
 Bilingual portfolio (English and Spanish) of Lucía Miranda, UX/UI Designer, Product Designer and Front-end Developer.
-Live at https://lucim2003.github.io/nuevoport/
+Live at https://lucim2003.github.io/
 
 ## How it works
 
